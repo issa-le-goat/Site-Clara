@@ -1,0 +1,154 @@
+html, body {
+    height: 100%;
+    margin: 0px;
+    background-color: #fde6ee;
+}
+
+.header {
+    background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 50%, #fde6ee 100%),
+     url('../Images/Lilly-Meaning.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 40vh;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    align-items: end;
+}
+
+.header h1 {
+    /* On supprime la marge par défaut qui crée la fameuse bande blanche en haut */
+    display: flex;
+    justify-content: center;
+    margin: 0; 
+    font-size: 16px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+    margin: 0; 
+    font-size: 16px;
+    text-align: center;
+    color: #d494a0;
+}
+
+/*********************************************************Partie central****************************************************************************/
+
+.Main svg{
+    height: 40px;
+    width: auto;
+}
+
+.Main h1 {
+    text-align: center;
+    justify-content: baseline;
+    align-items: baseline;
+    color: rgb(192, 73, 106);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 800;
+    font-size: 36px;
+}
+
+.Message {
+    padding: 20px;
+    margin: 20px;
+    outline: 0.5px dashed rgb(198, 80, 113);
+    background-color: white;
+    border-radius: 16px;
+   text-align: center;
+   font-family: 'Nunito', sans-serif;
+}
+
+/* --- ASTUCE DU BOUTON CLIQUABLE --- */
+
+/* On cache la vraie case à cocher pour que ce soit invisible */
+.checkbox-cache {
+    display: none;
+}
+
+/* Style du bouton (inspiré de la bordure en pointillés de votre vidéo) */
+.bouton-cliquable {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 20px auto; /* Centre le bouton et met un espace en dessous */
+    cursor: pointer;
+    border: 2px dashed #ff8da1; /* Bordure rose pointillée */
+    color: #d13054;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background-color: #fff;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease-in-out; /* Petite animation fluide au survol */
+}
+
+/* Effet quand on passe la souris sur le bouton */
+.bouton-cliquable:hover {
+    background-color: #ffe6eb;
+}
+
+/* On cache le message (la carte ouverte) par défaut */
+.message-cache {
+    display: none; 
+    background-color: rgb(253, 232, 239); /* Fond rose très clair */
+    outline: 0.3px solid rgb(245, 213, 222);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Petite ombre douce */
+    font-family: 'Nunito', sans-serif;
+}
+
+/* LA MAGIE ICI : Quand la case est cochée, le message qui suit devient visible */
+.checkbox-cache:checked ~ .message-cache  {
+    display: block;
+}
+
+.checkbox-cache:checked ~ .diaporama-piste  {
+    display: block;
+}
+
+.diaporama-piste {
+    display: none;
+    position: relative; /* Indispensable pour empiler les images dedans */
+    width: 100%;
+    max-width: 450px; 
+    aspect-ratio: 1 / 1; /* Garde le cadre parfaitement carré */
+    margin: 25px auto; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+    border: 3px solid #fff; 
+    overflow: hidden; 
+}
+
+.slide {
+    position: absolute; /* Empile toutes les images au même endroit */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recadre proprement sans déformer */
+    opacity: 0; /* Par défaut, toutes les images sont invisibles */
+    transition: opacity 1.5s ease-in-out; /* C'est ici que la magie du fondu opère (1.5 secondes) */
+}
+
+/* Seule l'image qui reçoit cette classe sera visible */
+.slide.active {
+    opacity: 1; 
+}
+
+/*****************************************************************************************footer*****************************************************************************************/
+
+
+.footer {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    color: #d494a0;
+}
